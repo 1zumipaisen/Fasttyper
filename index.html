@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keystroke: typing and reaction test</title>
+<meta name="claude:search" content="A typing speed test with a custom time limit, text file import and background music, plus a reaction time test where you tap when the pad turns green. Black, blue and grey design.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Keystroke</h1>
+<nav>
+<button id="tabType" aria-pressed="true">Typing test</button>
+<button id="tabReact" aria-pressed="false">Reaction test</button>
+</nav>
+
+<section id="typing">
+<div class="row">
+<label>Time limit (seconds) <input id="time" type="number" min="5" max="3600" value="60"></label>
+<label class="file">Import text file<input id="textFile" type="file" accept=".txt,.md,text/plain"></label>
+<label class="file">Import music<input id="musicFile" type="file" accept="audio/*"></label>
+</div>
+<audio id="player" controls loop hidden></audio>
+<div class="stats">
+<span><b id="left">60</b>seconds left</span>
+<span><b id="wpm">0</b>words per minute</span>
+<span><b id="acc">100%</b>accuracy</span>
+</div>
+<div id="passage"></div>
+<textarea id="input" rows="3" placeholder="Start typing here. The timer starts on your first key." autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+<div class="row"><button id="restart" class="primary">Restart test</button><span id="msg" role="status"></span></div>
+</section>
+
+<section id="reaction" hidden>
+<button id="pad">Tap to start</button>
+<p id="best">Best: none yet</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
