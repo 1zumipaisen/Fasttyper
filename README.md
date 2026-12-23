@@ -1,0 +1,2 @@
+# Fasttyper
+typing test
